@@ -20,6 +20,15 @@ class ListLinked : public List<T> {
 			n = 0;
 		}
 
+		//Destructor, borra todos los nodos uno a uno
+		~ListLinked() override {
+			while (first != nullptr) {
+				Node<T>* aux = first->next;
+				delete first;
+				first = aux;
+			}
+		}
+
 		//Inserta e en la posición pos
 		void insert(int pos, T e) override {
 			if(pos < 0 || pos > n) {
@@ -116,7 +125,6 @@ class ListLinked : public List<T> {
 		}
 
 		//Operador <<, recorre los nodos imprimiendo cada dato
-		//preguntar: formato List => [1 2 3]?
 		friend std::ostream& operator<<(std::ostream &out, ListLinked<T> &list) {
 			out << "List => [";
 			Node<T>* aux = list.first;

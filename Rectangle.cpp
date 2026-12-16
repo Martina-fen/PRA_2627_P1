@@ -103,7 +103,6 @@ void Rectangle::print() {
 	std::cout << *this << std::endl;
 }
 
-//preguntar formato de impresión
 std::ostream& operator<<(std::ostream &out, const Rectangle &r) {
 	out << "[Rectangle: color = " << r.color;
 	for (int i = 0; i < Rectangle::N_VERTICES; i++) {

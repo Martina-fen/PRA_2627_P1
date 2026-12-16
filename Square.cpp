@@ -47,7 +47,6 @@ void Square::print(){
 	std::cout << *this << std::endl;
 }
 
-//preguntar formato de impresion
 std::ostream& operator<<(std::ostream &out, const Square &square){
 	out << "[Square: color = " << square.get_color();
 	for( int i = 0; i < Square::N_VERTICES; i++){

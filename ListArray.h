@@ -43,9 +43,9 @@ class ListArray : public List<T> {
 				throw std::out_of_range("Posicion no valida");
 			}
 			//Preguntar si esta lleno, se duplica?
-			//if (n == 0){
-			//	resize(max * 2);
-			//}
+			if (n == max){
+				resize(max * 2);
+			}
 			//Mover a la derecha los elemento desde pos hasta el final
 			for(int i = n; i > pos; i--){
 				arr[i] = arr[i - 1];
@@ -71,14 +71,13 @@ class ListArray : public List<T> {
 			}
 			T elem = arr[pos];
 			//Mover una posicion a la izquierda los elementos despues de pos
-			for(int i = pos; i < n; i++){
+			for(int i = pos; i < n - 1; i++){
 				arr[i] = arr[i + 1];
 			}
 			n--;
-			//preguntar si se queda 1/4 o menos ocupado, se reduce a la mitad?
-			//if(n<=max/4 && max/2>=MINSIZE){
-			//	resize(max/2);
-			//}
+			if(n<=max/4 && max/2>=MINSIZE){
+				resize(max/2);
+			}
 			return elem;
 		}
 
@@ -116,7 +115,6 @@ class ListArray : public List<T> {
 		}
 
 		//Operador << permite hacer std::cout lista;
-		//preguntar por el formato, es List => [1 2 3]
 		friend std::ostream& operator<<(std::ostream &out, ListArray<T> &list){
 			out << "List => [";
 			for(int i = 0; i < list.n; i++){

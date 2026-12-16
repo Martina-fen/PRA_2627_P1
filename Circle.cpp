@@ -48,7 +48,7 @@ double Circle::perimeter() const{
 //Mover el circulo (mover su centro)
 void Circle::translate(double incX, double incY) {
 	center.x += incX;
-	center.y = incY;
+	center.y += incY;
 }
 
 //print aprovecha el operador <<
@@ -56,7 +56,6 @@ void Circle::print(){
 	std::cout << *this << std::endl;
 }
 
-//preguntar formato
 std::ostream& operator<<(std::ostream &out, const Circle &c){
 	out << "[Circle: color = " << c.color << "; center = " << c.center 
 		<< "; radius = " << c.radius << "]";
